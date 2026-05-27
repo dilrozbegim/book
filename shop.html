@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+
+  <button class="back-button" onclick="goBack()">Ortga qaytish</button>
+
+  <div class="master-container">
+    <!-- Cart card -->
+    <div class="card cart">
+      <label class="title"><h2>Buyurtmalaringiz</h2></label>
+      <div class="products" id="cartProducts">
+        <!-- Sale sahifasidan kelgan kitoblar shu yerga JS orqali qo‘shiladi -->
+      </div>
+    </div>
+
+    <!-- User info -->
+    <div class="card coupons">
+      <label class="title"><h2>Buyurtma ma'lumotlari</h2></label>
+      <form id="userForm" class="form" style="grid-template-columns: 1fr;">
+          <input id="fullname" type="text" placeholder="Ism Familiya" class="input_field">
+          <input id="phone" type="tel" placeholder="Telefon raqam" class="input_field">
+          <input id="email" type="email" placeholder="Email" class="input_field">
+          <input id="address" type="text" placeholder="Manzil" class="input_field">
+          <button type="submit">Tasdiqlash</button>
+      </form>
+    </div>
+
+    <!-- Checkout -->
+    <div class="card checkout">
+      <label class="title"><h2>Buyurtmani yuborish</h2></label>
+      <div class="details">
+        <span>Umumiy summasi :</span>
+        <span id="subtotalText">0</span>
+        <span>Yetkazib berish to'lovi:</span>
+        <span id="shippingText">6.000</span>
+      </div>
+      <div class="checkout--footer">
+        <label class="price" id="totalPrice"><sup></sup>0</label>
+        <a href="buyurtma.html" class="checkout-btn">Buyurtmani berish</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

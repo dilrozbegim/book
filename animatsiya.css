@@ -1,0 +1,91 @@
+/* Sahifa nolga tushsin */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+/* --- GRID BACKGROUND --- */
+.books-bg {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 1 qator 6 ta rasm */
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1920px;
+    position: relative;
+    z-index: 1; /* gridni asosiy fonda qoldiramiz */
+}
+
+/* Har bir kitob rasmi */
+.books-bg img {
+    width: 100%;
+    height: 180px; /* rasm biroz kichikroq balandlik */
+    object-fit: cover;
+    border-radius: 6px;
+    filter: brightness(1.05);
+}
+
+/* --- MATN USTIGA CHIQISHI --- */
+.overlay-text {
+    position: absolute;
+    top: 50%; /* vertikal markazlashtirish */
+    left: 50%; /* gorizontal markazlashtirish */
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;
+    z-index: 10; /* rasmlardan ustun */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6); /* matnga ozgina soyani qo'shamiz */
+    
+}
+
+.overlay-text h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.overlay-text h3 {
+    font-size: 24px;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto;
+}
+      .back-button {
+  padding: 17px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 0;
+  background-color: #df83e9;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 15px;
+  transition: all 0.5s ease;
+}
+
+        .back-button:hover {
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ed99f6,#df83e9,rgb(172, 107, 219));
+  color: hsl(0, 0%, 100%);
+  box-shadow:  rgb(153, 98, 193);
+}
+
+        .back-button:active {
+  letter-spacing: 3px;
+  background-color:  rgb(153, 98, 193);
+  color: hsl(0, 0%, 100%);
+  box-shadow: rgb(153, 98, 193);
+  transform: translateY(10px);
+  transition: 100ms;
+}

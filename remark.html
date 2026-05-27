@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Background</title>
+      <script src="details.js" defer></script>
+  <link rel="stylesheet" href="details.css">
+</head>
+<body>
+        <button class="back-button" onclick="goBack()">Ortga qaytish</button>
+
+  <!-- Video fon -->
+  <video id="myVideo" autoplay muted loop playsinline>
+    <source src="read_with_me_45_minutes_piano_rain_sounds_shin_1080p_.mp4" type="video/mp4">
+  </video>
+
+  <!-- Matn videoning ustida turadi -->
+  <div class="content">
+    <div class="overlay"></div>
+    <div class="info">
+        <button id="startSound">Fon ovozini yoqish</button>
+
+        
+      <a href="#">
+        <img src="uch.webp" alt="metior">
+      </a>
+      <h1><b>Uch og'ayni kitobi </b></h1>
+      <p><b>Uch og'ayni kitobi </b>romani rus tilida birinchi marta chop etilishi bilanoq katta shov-shuvga sabab bo‘ldi, kitob ketma-ket millionlab nusxada nashr etildi. Shunda ham talabni qondirib bo‘lmadi. Odamlar romanni bir-birlaridan so‘rab olib o‘qishga kirishdilar. Kutilmaganda rasmiy doiralar, kommunistik mafkura himoyachilarining paytavasiga qurt tushib qoldi. Ular Remarkni g‘oyasizlikda ayblab, uning ijodiga shiddat bilan tosh ota boshladilar. Hatto «remarkchilik» degan mash’um atama ham paydo bo‘ldi. <br>
+        Bu sharpa O‘zbekistonga ham yetib keldi. Ayrim tanqidchi va yozuvchilarimiz, bizga Remark asarlari kerak emas, bu asarlar kommunizm qurayotgan yoshlarimizni yo‘ldan ozdiradi, deb g‘avg‘o ko‘tara boshladilar. Shu tufayli uning asarlarini o‘zbek tiliga tarjima qilishga hech kim jur’at etmadi. Oradan qirq yil vaqt o‘tdi. Mana, nihoyat, shu kunlarga ham yetib keldik. Tarixning qudratli va qaysar charxpalagi o‘z ishini qildi... </p>
+
+    </div>
+  </div>
+<div id="buyBtn" data-tooltip="Narxi: - 65.000" class="button">
+
+<div class="button-wrapper">
+  <div class="text">Sotib olish </div>
+    <span class="icon">
+      <svg viewBox="0 0 16 16" class="bi bi-cart2" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"></path>
+</svg>
+    </span>
+  </div>
+</div>
+
+
+
+<script>
+const video = document.getElementById('myVideo');
+const btn = document.getElementById('startSound');
+
+// 🔊 Ovoz yoqish
+btn.addEventListener('click', () => {
+    video.muted = false;
+    video.volume = 0.2;
+    btn.style.display = 'none';
+});
+
+// 🛒 Buy Now tugmasi
+document.getElementById("buyBtn").addEventListener("click", () => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const book = {
+        title: "Uch og'ayni",
+        price: 65000,
+        image: "uch.webp"
+    };
+
+    cart.push(book);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("📚 Kitob savatga qo‘shildi!");
+});
+
+// Orqaga qaytish
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

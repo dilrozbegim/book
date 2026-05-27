@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Background</title>
+      <script src="details.js" defer></script>
+  <link rel="stylesheet" href="details.css">
+</head>
+<body>
+        <button class="back-button" onclick="goBack()">Ortga qaytish</button>
+
+  <!-- Video fon -->
+  <video id="myVideo" autoplay muted loop playsinline>
+    <source src="read_with_me_45_minutes_piano_rain_sounds_shin_1080p_.mp4" type="video/mp4">
+  </video>
+
+  <!-- Matn videoning ustida turadi -->
+  <div class="content">
+    <div class="overlay"></div>
+    <div class="info">
+        <button id="startSound">Fon ovozini yoqish</button>
+
+        
+      <a href="#">
+        <img src="https://assets.asaxiy.uz/product/items/desktop/735b90b4568125ed6c3f678819b6e0582023091819265025754lQ7BLZbh9G.jpg.webp" alt="metior">
+      </a>
+      <h1><b>Andisha va g'urur kitobi </b></h1>
+      <p><b>Andisha va g'urur</b>1813-yilda yozilgan Jane Austen qalamiga mansub roman. Roman yuzaki yaxshilik va haqiqiy yaxshilik oʻrtasidagi farqni qadrlaydigan kitobning dinamik qahramoni Elizabeth Bennetning shoshilinch chiqarilgan qarorlarning oqibatlarini yoritib boradi.<br>
+      „Andisha va gʻurur“ adabiyotshunos olimlar va kitobxonlar orasida doimiy ravishda „eng sevimli kitoblar“ roʻyxatining yuqori qismidan joy egallab keladi. U 20 milliondan ortiq nusxada sotilgan boʻlib, ingliz adabiyotidagi eng mashhur romanlardan biriga aylandi va zamonaviy adabiyotda koʻplab yozuvchilarni ilhomlantirdi.
+    </p>
+    </div>
+  </div>
+<div id="buyBtn" data-tooltip="Narxi: - 50.000" class="button">
+
+<div class="button-wrapper">
+  <div class="text">Sotib olish </div>
+    <span class="icon">
+      <svg viewBox="0 0 16 16" class="bi bi-cart2" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"></path>
+</svg>
+    </span>
+  </div>
+</div>
+
+
+
+<script>
+const video = document.getElementById('myVideo');
+const btn = document.getElementById('startSound');
+
+// 🔊 Ovoz yoqish
+btn.addEventListener('click', () => {
+    video.muted = false;
+    video.volume = 0.2;
+    btn.style.display = 'none';
+});
+
+// 🛒 Buy Now tugmasi
+document.getElementById("buyBtn").addEventListener("click", () => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const book = {
+        title: "Andisha va g'urur",
+        price: 50000,
+        image: "https://assets.asaxiy.uz/product/items/desktop/735b90b4568125ed6c3f678819b6e0582023091819265025754lQ7BLZbh9G.jpg.webp"
+    };
+
+    cart.push(book);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("📚 Kitob savatga qo‘shildi!");
+});
+
+// Orqaga qaytish
+function goBack() {
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

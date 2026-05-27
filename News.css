@@ -1,0 +1,307 @@
+.card-client {
+  background: #fff;
+  width: 14rem;           /* KARTA YANA O‘RTACHA QILINDI */
+  padding: 20px 15px;
+  border: 4px solid rgb(153, 98, 193);
+  box-shadow: 0 6px 10px rgba(207, 212, 222, 1);
+  border-radius: 12px;
+  text-align: center;
+  color: rgba(114, 27, 122, 0.756);
+  font-family: "Poppins", sans-serif;
+  transition: 0.3s ease;
+  cursor: pointer;
+  margin-top: 15px;
+  position: relative;
+}
+/* Container — kartalarni ushlab turadi */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;        /* Keyingi qatorga tushish */
+  gap: 20px;              /* Kartalar orasidagi masofa */
+  justify-content: flex-start;
+}
+
+.card-client {
+  flex: 1 1 calc(20% - 20px); /* 5 ta karta bir qator: 100/5 = 20% */
+  box-sizing: border-box;
+}
+
+
+.card-client:hover {
+  transform: translateY(-10px);
+}
+
+/* --- RASM O‘RTACHA — KATTA, LEKIN KARTADAN HAM KATTA EMAS --- */
+.user-picture {
+  overflow: hidden;
+  width: 100%;
+  height: 15.5rem;        /* OLDIN 15rem edi — O‘RTACHA QILINDI */
+  border: 3px solid rgb(153, 98, 193);
+  border-radius: 8px;
+  margin: auto;
+}
+
+.user-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Matnlar */
+.name-client {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 20px;
+   margin-bottom: 4px;
+}
+
+.author {
+  display: block;
+  font-weight: 200;
+  font-size: 15px;
+  margin-top: 2px;   /* OLDIN 5px edi */
+  margin-bottom: 1.5px;
+}
+
+.price {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+   margin-bottom: 4px;
+  
+}
+
+/* Tugma */
+.add-to-cart {
+  margin-top: 6px;
+  padding: 9px 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: rgba(161, 115, 194, 0.741);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-to-cart:hover {
+  background: rgba(146, 89, 185, 0.908);
+}
+
+/* MODAL STIL */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  width: 350px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  animation: fade 0.3s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+.modal-content img {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.buy-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: rgb(138, 71, 172);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.buy-btn:hover {
+  background: rgb(115, 45, 150);
+}
+.back-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #999;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-row {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-count {
+  background: rgb(138, 71, 172);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+        .back-button {
+  padding: 17px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 0;
+  background-color: #df83e9;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 15px;
+  transition: all 0.5s ease;
+}
+
+        .back-button:hover {
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ed99f6,#df83e9,rgb(172, 107, 219));
+  color: hsl(0, 0%, 100%);
+  box-shadow:  rgb(153, 98, 193);
+}
+
+        .back-button:active {
+  letter-spacing: 3px;
+  background-color:  rgb(153, 98, 193);
+  color: hsl(0, 0%, 100%);
+  box-shadow: rgb(153, 98, 193);
+  transform: translateY(10px);
+  transition: 100ms;
+}
+
+.details-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #df83e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+.details-btn:hover {
+    background: #c46cdd;
+}
+
+/* Blind book date sarlavhasi uchun chiroyli CSS */
+.h1 {
+  transition: all 0.3s ease-in-out;
+  font-family: "Dosis", sans-serif;
+}
+
+.h1 {
+width: 350px;
+  height: 60px;
+  border-radius: 50px;
+  background-image: url("https://i.pinimg.com/1200x/60/ec/48/60ec48a3c4f8eeff1e2fc717735bf4d0.jpg");
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: 0 20px 30px -6px rgb(172, 107, 219);
+  outline: none;
+  cursor: pointer;
+  border: none;
+
+  font-size: 24px;
+  color: rgb(255, 254, 254);
+
+  /* 🔥 Matnning chetlarini qora qilib beradi */
+  text-shadow:
+    -2px -2px 0 black;
+
+  margin-top: 25px;
+  margin-left: 450px;
+  margin-bottom: 45px;
+}
+
+
+.h1:hover {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.h1:active {
+  opacity: 0.5;
+}
+
+
+.h2 {
+  transition: all 0.3s ease-in-out;
+  font-family: "Dosis", sans-serif;
+}
+
+.h2 {
+  width: 350px;
+  height: 60px;
+  border-radius: 50px;
+  background-image: url("https://i.pinimg.com/1200x/04/23/7c/04237c1846491d4a464fd39495e4d5d6.jpg");
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: 0 20px 30px -6px rgb(172, 107, 219);
+  outline: none;
+  cursor: pointer;
+  border: none;
+
+  font-size: 24px;
+  color: rgb(255, 254, 254);
+
+  /* 🔥 Matnning chetlarini qora qilib beradi */
+  text-shadow:
+    -2px -2px 0 black;
+
+  margin-top: 25px;
+  margin-left: 450px;
+  margin-bottom: 45px;
+}
+
+
+.h2:hover {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.h2:active {
+  opacity: 0.5;
+}
+

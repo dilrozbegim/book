@@ -1,0 +1,154 @@
+:root {
+    --bg-color: #f9f9f9;
+    --accent-pink: #ff80ab;
+    --dark-pink: #c2185b;
+    --text-main: #2c3e50;
+    --grid-line: rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* To'r foni */
+.grid-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+}
+
+.portfolio-wrapper {
+    display: flex;
+    min-height: 100vh;
+    padding: 40px 80px;
+}
+
+/* Chap taraf */
+.content-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.side-nav ul {
+    list-style: none;
+}
+
+.side-nav li {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #888;
+}
+
+.side-nav li.active, .side-nav li:hover {
+    color: var(--dark-pink);
+    font-weight: bold;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 50px;
+}
+
+.main-title span {
+    font-style: italic;
+    color: var(--dark-pink);
+}
+
+.intro-box {
+    max-width: 400px;
+    position: relative;
+}
+
+.ampersand {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--accent-pink);
+    opacity: 0.4;
+    position: absolute;
+    top: -60px;
+    left: -20px;
+}
+
+/* O'ng taraf */
+.visual-side {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, #fce4ec, var(--accent-pink));
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 1;
+    animation: pulse 8s infinite alternate;
+}
+
+.image-container img {
+    width: 350px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+    animation: float 5s ease-in-out infinite;
+}
+
+.glass-card {
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 20px 40px;
+    border-radius: 15px;
+    z-index: 3;
+    font-weight: bold;
+}
+
+/* Animatsiyalar */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Mobile moslashuv */
+@media (max-width: 768px) {
+    .portfolio-wrapper { flex-direction: column; padding: 20px; }
+    .main-title { font-size: 3rem; }
+    .image-container img { width: 100%; height: auto; }
+}

@@ -1,0 +1,239 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body, html { height:100%; font-family: Arial, sans-serif; overflow-x:hidden; }
+
+/* VIDEO butun ekranni qoplaydi */
+/* VIDEO – to‘liq ekran */
+#myVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  z-index: -1;
+
+  /* 🔥 Videoni yanada chiroyli qiladi */
+  filter: brightness(0.85); /* biroz qoraytiradi, matn yaxshi ko‘rinadi */
+}
+
+
+
+
+/* MATN videoning ustida turadi */
+.content {
+  position: relative;
+  z-index:10;
+  padding:40px;
+  color:white;
+  text-shadow:0 0 10px black;
+}
+
+.overlay { margin-bottom:50px; }
+
+.info { padding:25px; border-radius:12px; }
+
+.info h1 { font-size:40px; }
+.info p { font-size:20px; line-height:1.6; }
+
+/* rasm float animatsiyasi */
+.info img {
+  width:350px;
+  height:auto;
+  display:block;
+  margin-bottom:20px;
+  border-radius:8px;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform:translateY(0px); }
+  50% { transform:translateY(-20px); }
+  100% { transform:translateY(0px); }
+}
+
+#toggleSound {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-top: 35px;
+}
+
+#toggleSound:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+#startSound {
+    padding: 12px 30px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    color: white;
+    border: 2px solid white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+    margin-bottom: 25px;
+}
+
+#startSound:hover {
+    background: rgba(255,255,255,0.5);
+    color: black;
+}
+
+.back-button {
+  margin-top: 25px; /* 🔥 Tepadan masofa */
+  margin-left: 25px;
+
+  padding: 17px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 0;
+  background-color: #df83e9;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 15px;
+  transition: all 0.5s ease;
+}
+
+        .back-button:hover {
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ed99f6,#df83e9,rgb(172, 107, 219));
+  color: hsl(0, 0%, 100%);
+  box-shadow:  rgb(153, 98, 193);
+}
+
+        .back-button:active {
+  letter-spacing: 3px;
+  background-color:  rgb(153, 98, 193);
+  color: hsl(0, 0%, 100%);
+  box-shadow: rgb(153, 98, 193);
+  transform: translateY(10px);
+  transition: 100ms;
+}
+.button {
+  --width: 150px;
+  --height: 55px;
+  --tooltip-height: 45px;
+  --tooltip-width: 100px;
+  --gap-between-tooltip-to-button: 23px;
+  --button-color:#df83e9;
+  --tooltip-color: #fff;
+  width: var(--width);
+  height: var(--height);
+  background: var(--button-color);
+  position: relative;
+  text-align: center;
+  border-radius: 0.45em;
+  font-family: "Arial";
+  transition: background 0.3s;
+    margin-top: 25px; /* 🔥 Tepadan masofa */
+  margin-left: 1000px;
+}
+
+.button::before {
+  position: absolute;
+  content: attr(data-tooltip);
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  background-color: #eebc57;
+  font-size: 0.9rem;
+  color: #fff;
+  border-radius: .25em;
+  line-height: var(--tooltip-height);
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+  left: calc(50% - var(--tooltip-width) / 2);
+}
+
+.button::after {
+  position: absolute;
+  content: '';
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: #eebc57;
+  left: calc(50% - 10px);
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+}
+
+.button::after,.button::before {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-wrapper,.text,.icon {
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  color: #fff;
+}
+
+.text {
+  top: 0
+}
+
+.text,.icon {
+  transition: top 0.5s;
+}
+
+.icon {
+  color: #fff;
+  top: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.button:hover {
+  background: #6dd740;
+}
+
+.button:hover .text {
+  top: -100%;
+}
+
+.button:hover .icon {
+  top: 0;
+}
+
+.button:hover:before,.button:hover:after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.button:hover:after {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+}
+
+.button:hover:before {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+}
+
+
+
